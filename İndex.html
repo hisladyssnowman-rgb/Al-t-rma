@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Alıştırma</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  color: white;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #4cafef;
+  color: white;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #4cafef;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #2196f3;
+}
+
+pre {
+  margin-top: 20px;
+  font-size: 15px;
+  white-space: pre-wrap;
+  max-width: 90vw;
+  min-height: 200px;
+  color: #00ffcc;
+  text-shadow: 0 0 10px #00ffcc;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <button onclick="yaz()">Bas 💙</button>
+  <pre id="sonuc"></pre>
+</div>
+
+<script>
+function beep() {
+  try {
+    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = 600;
+    osc.connect(ctx.destination);
+    osc.start();
+    setTimeout(() => osc.stop(), 100);
+  } catch (e) {}
+}
+
+function yaz() {
+  beep();
+
+  const text = `
+Hepinizin Amk
+Fuck all of you
+Jódanse todos
+Allez tous vous faire foutre
+Fickt euch alle
+Vaffanculo a tutti voi
+Идите все нахуй
+اللعنة عليكم جميعا
+Fodam-se todos
+Fuck jullie allemaal
+Fan ta er alla
+Pierdolcie się wszyscy
+Γαμήστε όλοι σας
+お前ら全員くたばれ
+니들 다 좆까
+你们全都去死
+तुम सबकी माँ चोदू
+کیر تو کون همه تون
+Amk hepsî
+Hamınızın amına qoyum
+Ідіть усі нахуй
+Duceți-vă dracului toți
+Baszódjatok meg mind
+Vyjebte se všichni
+Choďte všetci do piče
+Ебати се всички
+Јебите се сви
+Shko ni të gjithë në pidh
+Faen ta dere alle
+Fuck jer alle
+Vittu te kaikki
+Persetan kalian semua
+Fuck korang semua
+Địt mẹ tất cả chúng mày
+แม่งทั้งหมด
+Putang ina niyo lahat
+Fuck nonke
+Fok julle almal
+תזדיינו כולכם
+Ձեր մայրերին եմ ծեծում
+ყველას დედას ებუ
+კუპილა თქვენ ყველას
+Na vse vas
+Svi vi jebite se
+Fuck alla er
+Te fodam a todos
+Fute-vă pe toți
+Jebi se svi
+Kurac vam svima
+Fok jou almal
+Go nna le wena
+Fuck all y'all
+Que se jodan todos
+Niquer vos mères à tous
+Scheißt euch alle ein
+Vaffanculo a tutti quanti
+Пошли все нахуй
+كس امكم كلهم
+Foda-se todos vocês
+Neuken jullie allemaal
+Helvete ta er alle
+Kurwa mać wy wszyscy
+Γαμώ τα κωλά σας όλα
+お前ら全員死ね
+니들 전부 좆나
+操你们全部
+सभी की माँ चोद
+ننه همه تون گاییدم
+Hemûyên we amk
+Hamınızın sikiyim
+Ідіть всі в дупу
+Fututi pe toți
+Baszd meg mindannyitokat
+Jebi se všichni
+Choďte všetci do riti
+Ебат ви всичките
+Jebi se svi
+Të gjithë ju qifsha
+Faen ta alle sammen
+Fuck jer alle sammen
+Vittu kaikki
+Semua kalian sialan
+Semua kau fuck
+Địt mẹ bọn mày
+ไอ้สัสทั้งหมด
+Putangina niyong lahat
+Fuck ninyo tanan
+Fok julle almal
+Zidnu et kolchem
+Bolkori dzer mayriknerin
+Qvelas dedas
+Qvelas shensa
+Svi vama kurac
+Jebem vam mater svima
+Fok jou almal
+Fuck all of you niggas
+Jodan a todos
+Niquez vos gueules
+Fick dich alle
+Porco dio a tutti
+Poshel na hui vse
+Kus umakum jame3a
+Foda-se tudo
+Neuk ze allemaal
+Helvede ta jer alle
+Kurwa wy wszyscy
+Gamw ola
+Zen'in kutabare
+Jeonbu jotkka
+Cao ni quan jia
+Sabki chod do
+Hame toun amk
+Hemûyan amk
+Hamınızın amına koyayım
+Vsi vy jebite
+Dracu pe toți
+Baszódj meg mind
+Jdi do prdele všichni
+Jebi se všetci
+Da vi ebam majkata
+Jebi se svi
+Të gjithë në pidh
+Faen ta alle
+Vittu te kaikki
+Semua lu sial
+Địt mẹ hết
+สัสทั้งหมู่
+Puta ina niyo lahat`;
+
+  const el = document.getElementById("sonuc");
+  el.innerText = "";
+
+  let i = 0;
+
+  function yazdir() {
+    if (i < text.length) {
+      el.innerText += text[i];
+      i++;
+      setTimeout(yazdir, 4);
+    }
+  }
+
+  yazdir();
+}
+</script>
+
+</body>
+</html>
